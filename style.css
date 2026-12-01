@@ -1,0 +1,54 @@
+/* Main website style */
+body {
+    background-color: #F7F1E9;
+    color: #49372F;
+    font-family: Georgia, serif;
+    margin: 40px;
+    line-height: 1.7;
+}
+
+/* Main heading */
+h1 {
+    color: #49372F;
+    font-size: 42px;
+    text-align: center;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+/* Section headings */
+h2 {
+    color: #9B7168;
+    font-size: 26px;
+    border-bottom: 2px solid #D9B6AE;
+    padding-bottom: 8px;
+    margin-top: 35px;
+}
+
+/* Paragraphs */
+p {
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 900px;
+}
+
+/* Portfolio image */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 25px auto;
+    border: 5px solid white;
+    border-radius: 8px;
+}
+
+/* Links */
+a {
+    color: #80564E;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #49372F;
+    text-decoration: underline;
+}
