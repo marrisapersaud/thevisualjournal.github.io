@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Last Invitation</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #100d0e;
+  color: #e6d9c7;
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.scene {
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  background:
+    radial-gradient(ellipse at center, #382329 0%, #170f13 55%, #090809 100%);
+  animation: fadeIn 1.2s ease;
+}
+
+.scene.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: #a88b70;
+  margin-bottom: 25px;
+}
+
+h1, h2 {
+  font-family: 'Cinzel', serif;
+  font-weight: 400;
+  letter-spacing: 5px;
+}
+
+h1 {
+  font-size: clamp(35px, 7vw, 68px);
+  color: #e4d3bc;
+}
+
+h2 {
+  font-size: clamp(23px, 4vw, 36px);
+  margin-bottom: 18px;
+}
+
+.subtitle {
+  font-style: italic;
+  font-size: 22px;
+  color: #bba58f;
+  margin-top: 15px;
+}
+
+button {
+  background: transparent;
+  color: #d8c5a9;
+  border: 1px solid #947858;
+  padding: 15px 35px;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: 0.4s;
+  margin-top: 30px;
+}
+
+button:hover {
+  background: #927044;
+  color: #120d0e;
+  box-shadow: 0 0 25px #92704455;
+}
+
+/* ENVELOPE */
+
+.envelope {
+  width: 230px;
+  height: 155px;
+  background: linear-gradient(145deg, #292023, #100c0e);
+  border: 1px solid #8d765d;
+  position: relative;
+  margin: 35px 0;
+  box-shadow: 0 15px 50px #000;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(145deg, transparent 49%, #49383a 50%, transparent 51%);
+}
+
+.envelope:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(35deg, transparent 49%, #49383a 50%, transparent 51%);
+}
+
+.seal {
+  width: 49px;
+  height: 49px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #c4ad91, #74604b 75%);
+  color: #241a1a;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Cinzel', serif;
+  font-size: 21px;
+  box-shadow: 0 3px 12px #000;
+}
+
+/* LETTER */
+
+.letter {
+  background: #d7c8ad;
+  color: #281c1b;
+  max-width: 540px;
+  width: 100%;
+  padding: 45px 35px;
+  box-shadow: 0 15px 55px #000;
+  border: 7px double #9b876b;
+  display: none;
+}
+
+.letter.show {
+  display: block;
+  animation: fadeIn 1.5s ease;
+}
+
+.letter h2 {
+  font-size: 19px;
+  letter-spacing: 3px;
+  margin-bottom: 30px;
+}
+
+.letter p {
+  font-size: 23px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.letter .signature {
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  margin-top: 25px;
+}
+
+/* CHARACTER SELECTION */
+
+.character-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 1000px;
+  width: 100%;
+  margin-top: 30px;
+}
+
+.character {
+  border: 1px solid #604b40;
+  background: #1b1416;
+  padding: 25px 12px;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+.character:hover,
+.character.selected {
+  border-color: #c2a17b;
+  background: #332126;
+  transform: translateY(-5px);
+}
+
+.portrait-placeholder {
+  height: 175px;
+  background:
+    linear-gradient(160deg, #5b3a3c, #1a1115 75%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #c5a98b;
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 17px;
+}
+
+.character h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  margin-bottom: 7px;
+}
+
+.character p {
+  color: #b29b87;
+  font-style: italic;
+  font-size: 17px;
+}
+
+.selection-note {
+  color: #b29b87;
+  font-style: italic;
+  font-size: 18px;
+  margin-top: 25px;
+}
+
+/* MANOR */
+
+.manor {
+  background:
+    linear-gradient(to bottom, #08090c66, #10090bee),
+    radial-gradient(ellipse at 50% 25%, #554047, #17151a 48%, #08090c);
+  position: relative;
+  overflow: hidden;
+}
+
+.manor:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 13%, #08090c22 14% 15%);
+  pointer-events: none;
+}
+
+.manor-content {
+  position: relative;
+  z-index: 1;
+  max-width: 750px;
+}
+
+.manor h1 {
+  font-size: clamp(35px, 6vw, 65px);
+}
+
+.manor p {
+  font-size: 22px;
+  line-height: 1.7;
+  color: #c1ad9a;
+  margin-top: 25px;
+}
+
+/* FINAL ARRIVAL */
+
+.arrival p {
+  font-size: 23px;
+  line-height: 1.8;
+  max-width: 650px;
+  color: #c5b29f;
+  margin-top: 20px;
+}
+
+@media (max-width: 650px) {
+  .character-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .portrait-placeholder {
+    height: 130px;
+  }
+
+  .letter {
+    padding: 30px 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCENE 1: THE ENVELOPE -->
+
+<section class="scene active" id="invitation">
+  <p class="eyebrow">A MESSAGE FOR YOU</p>
+
+  <h1>THE LAST INVITATION</h1>
+  <p class="subtitle">An Interactive Mystery</p>
+
+  <div class="envelope" onclick="openLetter()">
+    <div class="seal">B</div>
+  </div>
+
+  <p class="eyebrow">A letter has arrived. Click to open.</p>
+</section>
+
+<!-- SCENE 2: THE LETTER -->
+
+<section class="scene" id="letterScene">
+  <p class="eyebrow">BLACKWOOD MANOR</p>
+
+  <div class="letter" id="letter">
+    <h2>YOU ARE CORDIALLY INVITED</h2>
+
+    <p>You are cordially invited to an evening you will never forget.</p>
+
+    <p><strong>Midnight. Blackwood Manor.</strong></p>
+
+    <p><em>Come alone.</em></p>
+
+    <p class="signature">— YOUR HOST</p>
+  </div>
+
+  <button onclick="showCharacters()">ACCEPT INVITATION</button>
+</section>
+
+<!-- SCENE 3: CHARACTER SELECTION -->
+
+<section class="scene" id="characters">
+  <p class="eyebrow">SIX STRANGERS. ONE MYSTERY.</p>
+
+  <h2>CHOOSE YOUR CHARACTER</h2>
+
+  <p class="subtitle">Whose story will you uncover?</p>
+
+  <div class="character-grid">
+
+    <div class="character" onclick="selectCharacter(this, 'Ava Vine')">
+      <div class="portrait-placeholder">PORTRAIT</div>
+      <h3>Ava Vine</h3>
+      <p>The Socialite</p>
+    </div>
+
+    <div class="character" onclick="selectCharacter(this, 'Emily Fox')">
+      <div class="portrait-placeholder">PORTRAIT</div>
+      <h3>Emily Fox</h3>
+      <p>The Actress</p>
+    </div>
+
+    <div class="character" onclick="selectCharacter(this, 'Theodore Blackwell')">
+      <div class="portrait-placeholder">PORTRAIT</div>
+      <h3>Theodore Blackwell</h3>
+      <p>The Detective</p>
+    </div>
+
+    <div class="character" onclick="selectCharacter(this, 'Rebecca Whitemore')">
+      <div class="portrait-placeholder">PORTRAIT</div>
+      <h3>Rebecca Whitemore</h3>
+      <p>The Artist</p>
+    </div>
+
+    <div class="character" onclick="selectCharacter(this, 'Sebastian Ravenscroft')">
+      <div class="portrait-placeholder">PORTRAIT</div>
+      <h3>Sebastian Ravenscroft</h3>
+      <p>The Heir</p>
+    </div>
+
+    <div class="character" onclick="selectCharacter(this, 'Alistair Graves')">
+      <div class="portrait-placeholder">PORTRAIT</div>
+      <h3>Alistair Graves</h3>
+      <p>The Collector</p>
+    </div>
+
+  </div>
+
+  <p class="selection-note" id="selectionNote">
+    Select one of the six strangers.
+  </p>
+
+  <button onclick="goToManor()">CONTINUE</button>
+</section>
+
+<!-- SCENE 4: THE MANSION -->
+
+<section class="scene manor" id="manor">
+  <div class="manor-content">
+    <p class="eyebrow">MIDNIGHT — THE WOODS</p>
+
+    <h1>BLACKWOOD MANOR</h1>
+
+    <p>
+      After a long journey through the woods, you finally arrive.
+      Towering above the trees stands an enormous Victorian mansion.
+      Its windows glow faintly through the fog.
+    </p>
+
+    <p>
+      You step out of the car. The gates close behind you.
+      There is no turning back now.
+    </p>
+
+    <button onclick="enterManor()">ENTER THE MANOR</button>
+  </div>
+</section>
+
+<!-- SCENE 5: ENTERING -->
+
+<section class="scene arrival" id="arrival">
+  <p class="eyebrow">BLACKWOOD MANOR — 12:00 AM</p>
+
+  <h2>THE DOORS CLOSE BEHIND YOU.</h2>
+
+  <p id="arrivalText">
+    The grand entrance is illuminated by flickering chandeliers.
+    Somewhere in the mansion, a grandfather clock begins to chime.
+    You hear the front doors lock.
+  </p>
+
+  <p>
+    Then a voice comes through the speakers.
+  </p>
+
+  <p><em>"Welcome. I've been expecting you."</em></p>
+</section>
+
+<script>
+let selectedCharacter = "";
+
+function showScene(sceneId) {
+  document.querySelectorAll(".scene").forEach(scene => {
+    scene.classList.remove("active");
+  });
+
+  document.getElementById(sceneId).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+function openLetter() {
+  showScene("letterScene");
+  document.getElementById("letter").classList.add("show");
+}
+
+function showCharacters() {
+  showScene("characters");
+}
+
+function selectCharacter(element, name) {
+  document.querySelectorAll(".character").forEach(card => {
+    card.classList.remove("selected");
+  });
+
+  element.classList.add("selected");
+  selectedCharacter = name;
+
+  document.getElementById("selectionNote").textContent =
+    "You have chosen to play as " + name + ".";
+}
+
+function goToManor() {
+  if (!selectedCharacter) {
+    document.getElementById("selectionNote").textContent =
+      "You must choose a character before continuing.";
+    return;
+  }
+
+  showScene("manor");
+}
+
+function enterManor() {
+  document.getElementById("arrivalText").textContent =
+    selectedCharacter + ", you step into the entrance hall. The doors lock behind you.";
+
+  showScene("arrival");
+}
+</script>
+
+</body>
+</html>
