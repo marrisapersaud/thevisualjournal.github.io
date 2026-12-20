@@ -238,6 +238,79 @@ button:hover {
     font-size: 21px;
   }
 }
+  /* CHARACTER GALLERY */
+
+#characterScene {
+  display: none;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at center, #48262e, #10090c);
+  overflow-y: auto;
+  padding: 50px 25px;
+}
+
+.gallery-heading {
+  margin-bottom: 12px;
+}
+
+.gallery-intro {
+  font-size: 21px;
+  font-style: italic;
+  color: #c1a98e;
+  margin: 15px 0 30px;
+}
+
+.character-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  max-width: 1050px;
+  width: 100%;
+  margin: 30px auto;
+}
+
+.portrait-card {
+  background: #1b1014;
+  border: 1px solid #927044;
+  padding: 12px;
+  cursor: pointer;
+  transition: 0.4s;
+  color: #e5d3bb;
+  text-align: center;
+}
+
+.portrait-card:hover,
+.portrait-card.selected {
+  transform: translateY(-7px);
+  border-color: #e0c18f;
+  box-shadow: 0 0 25px #b58b5744;
+}
+
+.portrait-art {
+  height: 230px;
+  background: #382027;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #d7c1a1;
+}
+
+.portrait-card h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 15px;
+  margin: 15px 0 6px;
+}
+
+.portrait-card p {
+  font-size: 18px;
+  font-style: italic;
+  color: #bda48a;
+}
+
+@media (max-width: 700px) {
+  .character-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 </style>
 </head>
 
@@ -318,8 +391,34 @@ button:hover {
 
     </div>
 
-    <button onclick="acceptInvitation()">
-      ACCEPT INVITATION
+let selectedCharacter = "";
+
+function acceptInvitation() {
+  document.getElementById("letterScene").style.display = "none";
+  document.getElementById("characterScene").style.display = "flex";
+}
+
+function selectCharacter(card, name) {
+  document.querySelectorAll(".portrait-card").forEach(item => {
+    item.classList.remove("selected");
+  });
+
+  card.classList.add("selected");
+  selectedCharacter = name;
+
+  document.getElementById("selectedMessage").textContent =
+    "You have chosen " + name + ".";
+}
+
+function continueStory() {
+  if (!selectedCharacter) {
+    document.getElementById("selectedMessage").textContent =
+      "Please choose a character first.";
+    return;
+  }
+
+  alert("You will play as " + selectedCharacter + "!");
+}      ACCEPT INVITATION
     </button>
 
   </div>
@@ -334,10 +433,74 @@ function openInvitation() {
   document.getElementById("letterScene").style.display = "flex";
 }
 
-function acceptInvitation() {
-  alert("Your invitation has been accepted. The next chapter awaits...");
-}
 
+<!-- CHARACTER SELECTION GALLERY -->
+
+<section class="scene" id="characterScene">
+
+  <div class="content">
+
+    <p class="small-title">THE GUESTS OF BLACKWOOD MANOR</p>
+
+    <h1 class="gallery-heading">THE SIX GUESTS</h1>
+
+    <p class="gallery-intro">
+      Six strangers. Six secrets. One invitation.
+    </p>
+
+    <p class="instruction">
+      Choose the character whose story you wish to uncover.
+    </p>
+
+    <div class="character-gallery">
+
+      <div class="portrait-card" onclick="selectCharacter(this, 'Ava Vine')">
+        <div class="portrait-art">AVA VINE</div>
+        <h3>AVA VINE</h3>
+        <p>The Socialite</p>
+      </div>
+
+      <div class="portrait-card" onclick="selectCharacter(this, 'Emily Fox')">
+        <div class="portrait-art">EMILY FOX</div>
+        <h3>EMILY FOX</h3>
+        <p>The Actress</p>
+      </div>
+
+      <div class="portrait-card" onclick="selectCharacter(this, 'Theodore Blackwell')">
+        <div class="portrait-art">THEODORE BLACKWELL</div>
+        <h3>THEODORE BLACKWELL</h3>
+        <p>The Detective</p>
+      </div>
+
+      <div class="portrait-card" onclick="selectCharacter(this, 'Rebecca Whitemore')">
+        <div class="portrait-art">REBECCA WHITEMORE</div>
+        <h3>REBECCA WHITEMORE</h3>
+        <p>The Artist</p>
+      </div>
+
+      <div class="portrait-card" onclick="selectCharacter(this, 'Sebastian Ravenscroft')">
+        <div class="portrait-art">SEBASTIAN RAVENSCROFT</div>
+        <h3>SEBASTIAN RAVENSCROFT</h3>
+        <p>The Heir</p>
+      </div>
+
+      <div class="portrait-card" onclick="selectCharacter(this, 'Alistair Graves')">
+        <div class="portrait-art">ALISTAIR GRAVES</div>
+        <h3>ALISTAIR GRAVES</h3>
+        <p>The Collector</p>
+      </div>
+
+    </div>
+
+    <p id="selectedMessage" class="instruction">
+      Select a portrait to continue.
+    </p>
+
+    <button onclick="continueStory()">CONTINUE</button>
+
+  </div>
+
+</section>
 </script>
 
 </body>
