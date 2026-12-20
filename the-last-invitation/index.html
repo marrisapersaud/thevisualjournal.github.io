@@ -390,49 +390,13 @@ button:hover {
 </p>
 
     </div>
-
-let selectedCharacter = "";
-
-function acceptInvitation() {
-  document.getElementById("letterScene").style.display = "none";
-  document.getElementById("characterScene").style.display = "flex";
-}
-
-function selectCharacter(card, name) {
-  document.querySelectorAll(".portrait-card").forEach(item => {
-    item.classList.remove("selected");
-  });
-
-  card.classList.add("selected");
-  selectedCharacter = name;
-
-  document.getElementById("selectedMessage").textContent =
-    "You have chosen " + name + ".";
-}
-
-function continueStory() {
-  if (!selectedCharacter) {
-    document.getElementById("selectedMessage").textContent =
-      "Please choose a character first.";
-    return;
-  }
-
-  alert("You will play as " + selectedCharacter + "!");
-}      ACCEPT INVITATION
+<button onclick="acceptInvitation()"> 
+      ACCEPT INVITATION
     </button>
 
   </div>
 
 </section>
-
-
-<script>
-
-function openInvitation() {
-  document.getElementById("invitationScene").style.display = "none";
-  document.getElementById("letterScene").style.display = "flex";
-}
-
 
 <!-- CHARACTER SELECTION GALLERY -->
 
@@ -501,6 +465,46 @@ function openInvitation() {
   </div>
 
 </section>
+<script>
+function openInvitation() {
+  document.getElementById("invitationScene").style.display = "none";
+  document.getElementById("letterScene").style.display = "flex";
+}
+
+let selectedCharacter = "";
+function acceptInvitation() {
+  document.getElementById("letterScene").style.display = "none";
+  document.getElementById("characterScene").style.display = "flex";
+}
+
+function selectCharacter(card, name) {
+  document.querySelectorAll(".portrait-card").forEach(item => {
+    item.classList.remove("selected");
+  });
+
+  card.classList.add("selected");
+  selectedCharacter = name;
+
+  document.getElementById("selectedMessage").textContent =
+    "You have chosen " + name + ".";
+}
+
+function continueStory() {
+  if (!selectedCharacter) {
+    document.getElementById("selectedMessage").textContent =
+      "Please choose a character first.";
+    return;
+  }
+
+  alert("You will play as " + selectedCharacter + "!");
+}
+function openInvitation() {
+  document.getElementById("invitationScene").style.display = "none";
+  document.getElementById("letterScene").style.display = "flex";
+}
+
+
+
 </script>
 
 </body>
