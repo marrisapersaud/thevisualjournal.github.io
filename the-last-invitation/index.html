@@ -6,15 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Last Invitation</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --burgundy: #390d18;
-  --deep: #10090d;
-  --gold: #b89561;
-  --ivory: #e5d6bc;
-  --muted: #bca98e;
+  --gold: #c4a16c;
+  --ivory: #eee3d0;
+  --burgundy: #4b1723;
 }
 
 * {
@@ -23,7 +21,7 @@
 
 body {
   margin: 0;
-  background: var(--deep);
+  background: #100b0d;
   color: var(--ivory);
   font-family: 'Cormorant Garamond', serif;
 }
@@ -31,229 +29,205 @@ body {
 .scene {
   display: none;
   min-height: 100vh;
-  padding: 55px 22px;
+  position: relative;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  background:
-    linear-gradient(#10090dbb, #10090df0),
-    radial-gradient(ellipse at center, #60212d, #16080e 75%);
+  padding: 35px 20px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
 .scene.active {
   display: flex;
 }
 
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(9,5,8,.68),
+    rgba(9,5,8,.43),
+    rgba(9,5,8,.68)
+  );
+}
+
 .content {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 850px;
+  text-align: center;
   margin: auto;
 }
 
 .eyebrow {
-  color: var(--gold);
   font-family: 'Cinzel', serif;
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 5px;
-  margin-bottom: 25px;
-}
-
-h1, h2, h3 {
-  font-family: 'Cinzel', serif;
-  font-weight: 500;
+  color: var(--gold);
 }
 
 h1 {
-  font-size: clamp(36px, 7vw, 76px);
+  font-family: 'Cinzel', serif;
+  font-size: clamp(38px, 7vw, 76px);
+  font-weight: 500;
   letter-spacing: 5px;
-  color: #ead7b6;
-  margin: 15px 0;
-}
-
-h2 {
-  font-size: clamp(25px, 4vw, 38px);
-  color: #e5c99c;
-  letter-spacing: 3px;
-}
-
-h3 {
-  color: var(--gold);
+  color: #f0dfc1;
 }
 
 .subtitle {
-  font-size: 25px;
-  font-style: italic;
-  color: #c7b69e;
-  margin-bottom: 35px;
-}
-
-.story-text {
   font-size: 23px;
-  line-height: 1.8;
-  color: #e0d1ba;
-  max-width: 720px;
-  margin: 25px auto;
-}
-
-.story-text p {
-  margin: 0 0 20px;
+  font-style: italic;
+  color: #e0cdb1;
 }
 
 button {
-  background: transparent;
-  border: 1px solid var(--gold);
-  color: #ead7b6;
-  padding: 15px 30px;
-  font-family: 'Cinzel', serif;
-  font-size: 12px;
-  letter-spacing: 3px;
-  cursor: pointer;
-  transition: 0.3s;
+  padding: 13px 27px;
   margin: 10px;
+  background: rgba(35,12,18,.85);
+  border: 1px solid var(--gold);
+  color: var(--ivory);
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
 }
 
 button:hover {
   background: var(--burgundy);
-  box-shadow: 0 0 22px #b8956155;
-  border-color: #f0d7a8;
+  box-shadow: 0 0 20px #c4a16c66;
 }
 
 .envelope {
-  width: 240px;
-  height: 155px;
-  margin: 45px auto;
-  background: linear-gradient(145deg, #6a2631, #310c16);
+  width: 230px;
+  height: 150px;
+  margin: 40px auto;
+  background: linear-gradient(145deg,#702d3a,#300c17);
   border: 2px solid var(--gold);
   display: flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
+  box-shadow: 0 15px 40px #000b;
   cursor: pointer;
-  box-shadow: 0 12px 45px #000b;
-  position: relative;
-  transition: 0.4s;
+  transition: .3s;
 }
 
 .envelope:hover {
-  transform: translateY(-8px);
+  transform: translateY(-6px);
 }
 
 .seal {
   width: 55px;
   height: 55px;
   border-radius: 50%;
-  background: #b9a078;
-  color: #391019;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
+  background: #c4a16c;
+  color: #36121a;
   font-family: 'Cinzel', serif;
   font-size: 22px;
-  border: 3px double #6b4528;
+  border: 3px double #694b2c;
 }
 
 .letter {
-  max-width: 760px;
+  background: #dfd0b5;
+  color: #392720;
+  max-width: 700px;
   width: 100%;
-  max-height: 75vh;
+  max-height: 72vh;
   overflow-y: auto;
-  background: #d8c9ae;
-  color: #35251f;
-  padding: 40px;
+  padding: 35px 42px;
   border: 8px double #9b8264;
   box-shadow: 0 15px 50px #000b;
   text-align: left;
 }
 
 .letter h2 {
-  color: #4b1c22;
+  font-family: 'Cinzel', serif;
   text-align: center;
-  font-size: 26px;
+  font-size: 22px;
+  color: #57212a;
 }
 
 .letter p {
-  font-size: 20px;
-  line-height: 1.65;
+  font-size: 18px;
+  line-height: 1.55;
 }
 
-.letter .signature {
+.signature {
   text-align: right;
   font-style: italic;
-  margin-top: 35px;
+  margin-top: 30px;
 }
 
-.divider {
-  width: 90px;
-  height: 1px;
-  background: var(--gold);
-  margin: 25px auto;
-}
-
-.choice-container {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  max-width: 750px;
-  margin: 35px auto;
-}
-
-.choice {
-  min-height: 135px;
-  padding: 25px;
-  border: 1px solid #98764e;
-  background: linear-gradient(145deg, #35121b, #140c10);
-  cursor: pointer;
-  transition: 0.3s;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.choice:hover {
-  border-color: #e6c48a;
-  background: #54202b;
-  transform: translateY(-4px);
-}
-
-.choice h3 {
-  font-size: 17px;
-  letter-spacing: 2px;
-  margin: 0 0 10px;
-}
-
-.choice p {
-  font-size: 18px;
-  color: #d1bea3;
-  margin: 0;
+.dialogue-area {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 35px;
+  transform: translateX(-50%);
+  width: min(900px, calc(100% - 35px));
+  background: rgba(15,9,12,.94);
+  border: 1px solid #a98759;
+  padding: 19px 25px;
+  text-align: left;
+  box-shadow: 0 8px 35px #000b;
 }
 
 .character-name {
   color: var(--gold);
   font-family: 'Cinzel', serif;
-  letter-spacing: 2px;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 9px;
 }
 
-.ending-title {
-  font-size: clamp(30px, 6vw, 58px);
-  margin: 25px 0;
+.dialogue-text {
+  font-size: 19px;
+  line-height: 1.5;
+  min-height: 54px;
+  color: #eee2d0;
 }
 
-.small-note {
-  color: var(--muted);
-  font-style: italic;
-  font-size: 18px;
+.dialogue-controls {
+  text-align: right;
 }
 
-@media(max-width: 600px) {
-  .choice-container {
-    grid-template-columns: 1fr;
-  }
+.dialogue-controls button {
+  margin: 5px 0 0;
+}
 
+#opening {
+  background-image:
+    url("https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=2000&q=85");
+}
+
+#arrival {
+  background-image:
+    url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85");
+}
+
+#guests {
+  background-image:
+    url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85");
+}
+
+@media(max-width:600px) {
   .letter {
-    padding: 25px;
+    padding: 22px;
   }
 
-  .story-text {
-    font-size: 20px;
+  .dialogue-area {
+    bottom: 15px;
+    padding: 15px;
+  }
+
+  .dialogue-text {
+    font-size: 17px;
   }
 }
 </style>
@@ -261,23 +235,25 @@ button:hover {
 
 <body>
 
-<!-- OPENING SCREEN -->
+<!-- OPENING -->
 
 <section class="scene active" id="opening">
   <div class="content">
     <p class="eyebrow">AN INTERACTIVE MYSTERY</p>
+
     <h1>THE LAST<br>INVITATION</h1>
-    <div class="divider"></div>
+
     <p class="subtitle">Some invitations should never be accepted.</p>
 
-    <p class="small-note">Blackwood Manor • Autumn, 1897</p>
+    <p class="eyebrow">BLACKWOOD MANOR • AUTUMN 1897</p>
 
     <div class="envelope" onclick="showScene('letter')">
       <div class="seal">B</div>
     </div>
 
-    <p class="eyebrow">A LETTER AWAITS YOU</p>
-    <button onclick="showScene('letter')">OPEN THE INVITATION</button>
+    <button onclick="showScene('letter')">
+      OPEN THE INVITATION
+    </button>
   </div>
 </section>
 
@@ -287,7 +263,9 @@ button:hover {
 <section class="scene" id="letter">
   <div class="content">
     <div class="letter">
+
       <h2>THE RAVENSCROFT FAMILY</h2>
+
       <p>To Mr. Sebastian Ravenscroft,</p>
 
       <p>
@@ -334,708 +312,50 @@ button:hover {
         Yours faithfully,<br>
         The Host of Blackwood Manor
       </p>
+
     </div>
 
-    <button onclick="showScene('arrival')">ACCEPT INVITATION</button>
+    <button onclick="showScene('arrival')">
+      ACCEPT INVITATION
+    </button>
   </div>
 </section>
 
 
-<!-- ARRIVAL AT THE MANOR -->
+<!-- ARRIVAL AT BLACKWOOD MANOR -->
 
 <section class="scene" id="arrival">
-  <div class="content">
-    <p class="eyebrow">CHAPTER I</p>
-    <h1>BLACKWOOD MANOR</h1>
-    <div class="divider"></div>
+  <div class="content"></div>
 
-    <div class="story-text">
-      <p>
-        The journey through the woods seems endless.
-        Rain strikes the carriage windows as the trees
-        grow taller and the road becomes increasingly narrow.
-      </p>
+  <div class="dialogue-area">
+    <div class="character-name" id="characterName"></div>
 
-      <p>
-        At last, through the thickening fog, a mansion appears.
-        Blackwood Manor stands before you, its towering windows
-        glowing faintly against the darkness.
-      </p>
+    <div class="dialogue-text" id="dialogueText"></div>
 
-      <p>
-        You step out of the carriage and adjust your coat.
-        As the front doors open, a butler greets you.
-      </p>
-
-      <p><span class="character-name">BUTLER:</span> "Mr. Ravenscroft. We have been expecting you."</p>
-
-      <p>
-        Inside, five other guests have already arrived.
-      </p>
+    <div class="dialogue-controls">
+      <button id="continueButton" onclick="nextDialogue()">
+        CONTINUE →
+      </button>
     </div>
-
-    <button onclick="showScene('guests')">ENTER THE MANOR</button>
   </div>
 </section>
 
 
-<!-- INTRODUCING THE GUESTS -->
+<!-- THE GUESTS -->
 
 <section class="scene" id="guests">
-  <div class="content">
-    <p class="eyebrow">THE SIX INVITED GUESTS</p>
-    <h2>A GATHERING OF SECRETS</h2>
-    <div class="divider"></div>
+  <div class="content"></div>
 
-    <div class="story-text">
-      <p>
-        A grand chandelier illuminates the entrance hall.
-        Five strangers stand scattered throughout the room.
-        Their clothing is extravagant, their expressions
-        carefully composed.
-      </p>
+  <div class="dialogue-area">
+    <div class="character-name" id="guestName"></div>
 
-      <p><span class="character-name">AVA VINE — THE SOCIALITE</span><br>
-      A celebrated heiress whose family fortune is built
-      upon luxury and influence.</p>
+    <div class="dialogue-text" id="guestText"></div>
 
-      <p><span class="character-name">EMILY FOX — THE ACTRESS</span><br>
-      A rising star adored by society, though her private
-      life remains a mystery.</p>
-
-      <p><span class="character-name">THEODORE BLACKWELL — THE DETECTIVE</span><br>
-      A gentleman investigator known for uncovering
-      secrets others would rather conceal.</p>
-
-      <p><span class="character-name">REBECCA WHITEMORE — THE ARTIST</span><br>
-      An acclaimed artist and collector with an unusual
-      interest in the manor's history.</p>
-
-      <p><span class="character-name">ALISTAIR GRAVES — THE COLLECTOR</span><br>
-      A wealthy antiquarian fascinated by objects
-      connected to the past.</p>
+    <div class="dialogue-controls">
+      <button id="guestContinue" onclick="nextGuestDialogue()">
+        CONTINUE →
+      </button>
     </div>
-
-    <p class="story-text">
-      And then there is you. Sebastian Ravenscroft.
-      The heir to a fortune older than the manor itself.
-    </p>
-
-    <button onclick="showScene('announcement')">CONTINUE</button>
-  </div>
-</section>
-
-
-<!-- THE HOST'S ANNOUNCEMENT -->
-
-<section class="scene" id="announcement">
-  <div class="content">
-    <p class="eyebrow">CHAPTER II</p>
-    <h2>THE RULES OF THE HOUSE</h2>
-    <div class="divider"></div>
-
-    <div class="story-text">
-      <p>
-        A bell rings somewhere above you.
-        The conversations stop.
-      </p>
-
-      <p>
-        At the top of the grand staircase, a figure appears.
-        Their face remains hidden beneath the shadows.
-      </p>
-
-      <p><span class="character-name">THE HOST:</span></p>
-
-      <p>
-        "Welcome to Blackwood Manor. I trust your journeys
-        were comfortable."
-      </p>
-
-      <p>
-        "You have each been brought here for a purpose.
-        Before this evening ends, every secret in this house
-        will come to light."
-      </p>
-
-      <p>
-        "You may explore the manor. You may speak with one
-        another. But I strongly advise against leaving."
-      </p>
-
-      <p>
-        "After all, the doors have already been locked."
-      </p>
-
-      <p>
-        A heavy sound echoes through the entrance hall.
-        The doors shut behind you.
-      </p>
-    </div>
-
-    <button onclick="showScene('firstChoice')">BEGIN THE INVESTIGATION</button>
-  </div>
-</section>
-
-
-<!-- FIRST CHOICE -->
-
-<section class="scene" id="firstChoice">
-  <div class="content">
-    <p class="eyebrow">YOUR FIRST DECISION</p>
-    <h2>WHERE WILL YOU GO?</h2>
-
-    <div class="story-text">
-      <p>
-        The guests begin to scatter.
-        You notice two rooms that have been left open.
-      </p>
-    </div>
-
-    <div class="choice-container">
-      <div class="choice" onclick="showScene('library')">
-        <h3>THE LIBRARY</h3>
-        <p>An old photograph catches your attention.</p>
-      </div>
-
-      <div class="choice" onclick="showScene('ballroom')">
-        <h3>THE BALLROOM</h3>
-        <p>A mysterious invitation lies on a table.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- LIBRARY PATH -->
-
-<section class="scene" id="library">
-  <div class="content">
-    <p class="eyebrow">THE LIBRARY</p>
-    <h2>A FACE FROM THE PAST</h2>
-
-    <div class="story-text">
-      <p>
-        The library smells of dust and old leather.
-        Floor-to-ceiling bookshelves surround a fireplace
-        that has long since gone cold.
-      </p>
-
-      <p>
-        On a desk, you discover a photograph of a young woman.
-        She stands in front of Blackwood Manor.
-      </p>
-
-      <p>
-        Written on the back are two words:
-        <em>"Remember Evelyn."</em>
-      </p>
-
-      <p>
-        You hear footsteps behind you.
-      </p>
-
-      <p><span class="character-name">THEODORE:</span>
-      "Interesting. I wondered how long it would take
-      someone to find that."
-      </p>
-
-      <p>
-        The detective studies the photograph.
-      </p>
-
-      <p><span class="character-name">THEODORE:</span>
-      "A young woman disappeared from this estate years ago.
-      Her disappearance was never properly investigated."
-      </p>
-    </div>
-
-    <div class="choice-container">
-      <div class="choice" onclick="showScene('libraryDiary')">
-        <h3>SEARCH THE DESK</h3>
-        <p>Look for something connected to Evelyn.</p>
-      </div>
-
-      <div class="choice" onclick="showScene('librarySecret')">
-        <h3>QUESTION THE DETECTIVE</h3>
-        <p>Ask Theodore what he knows.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- LIBRARY: DIARY -->
-
-<section class="scene" id="libraryDiary">
-  <div class="content">
-    <p class="eyebrow">A DISCOVERY</p>
-    <h2>THE HIDDEN DIARY</h2>
-
-    <div class="story-text">
-      <p>
-        Beneath a stack of old papers, you discover a
-        leather-bound diary.
-      </p>
-
-      <p>
-        Most of its pages have been torn out.
-        One remaining entry catches your attention:
-      </p>
-
-      <p><em>
-        "The Ravenscrofts promised to protect the house.
-        But the house has begun to demand something in return.
-        If anything happens to me, do not trust the host."
-      </em></p>
-
-      <p>
-        Your family name appears again and again.
-        Whatever happened here, your ancestors were involved.
-      </p>
-    </div>
-
-    <button onclick="showScene('hiddenRoom')">FOLLOW THE CLUE</button>
-  </div>
-</section>
-
-
-<!-- LIBRARY: DETECTIVE -->
-
-<section class="scene" id="librarySecret">
-  <div class="content">
-    <p class="eyebrow">A CONVERSATION</p>
-    <h2>THE DETECTIVE'S WARNING</h2>
-
-    <div class="story-text">
-      <p>
-        Theodore lowers his voice.
-      </p>
-
-      <p><span class="character-name">THEODORE:</span>
-      "Your family has a history with this place, Mr. Ravenscroft.
-      I would be careful about what you uncover."
-      </p>
-
-      <p>
-        He reveals that the previous owner of the manor
-        was connected to the Ravenscroft family.
-      </p>
-
-      <p>
-        Before you can ask another question, he walks away.
-        Something falls from his coat: a small brass key.
-      </p>
-    </div>
-
-    <button onclick="showScene('hiddenRoom')">TAKE THE KEY</button>
-  </div>
-</section>
-
-
-<!-- BALLROOM PATH -->
-
-<section class="scene" id="ballroom">
-  <div class="content">
-    <p class="eyebrow">THE BALLROOM</p>
-    <h2>THE SECOND INVITATION</h2>
-
-    <div class="story-text">
-      <p>
-        The ballroom is enormous.
-        A chandelier hangs above a polished marble floor.
-        The curtains are drawn, hiding the windows.
-      </p>
-
-      <p>
-        On a small table rests an invitation identical
-        to your own.
-      </p>
-
-      <p>
-        However, this one bears a different name:
-        Evelyn Blackwood.
-      </p>
-
-      <p>
-        Before you can examine it further, Ava approaches.
-      </p>
-
-      <p><span class="character-name">AVA:</span>
-      "You should not be looking at that."
-      </p>
-
-      <p>
-        Her expression changes when she notices the name.
-      </p>
-    </div>
-
-    <div class="choice-container">
-      <div class="choice" onclick="showScene('ballroomAva')">
-        <h3>QUESTION AVA</h3>
-        <p>Ask why she recognizes the invitation.</p>
-      </div>
-
-      <div class="choice" onclick="showScene('ballroomSearch')">
-        <h3>EXAMINE THE TABLE</h3>
-        <p>Search for another clue.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- BALLROOM: AVA -->
-
-<section class="scene" id="ballroomAva">
-  <div class="content">
-    <p class="eyebrow">AVA VINE</p>
-    <h2>A SECRET KEPT QUIET</h2>
-
-    <div class="story-text">
-      <p>
-        Ava hesitates before answering.
-      </p>
-
-      <p><span class="character-name">AVA:</span>
-      "My mother once mentioned a woman named Evelyn.
-      She said the Blackwood family had a daughter
-      who was never spoken of."
-      </p>
-
-      <p>
-        She looks toward the staircase.
-      </p>
-
-      <p><span class="character-name">AVA:</span>
-      "I think there is something upstairs.
-      Something they don't want us to find."
-      </p>
-    </div>
-
-    <button onclick="showScene('hiddenRoom')">GO UPSTAIRS</button>
-  </div>
-</section>
-
-
-<!-- BALLROOM: SEARCH -->
-
-<section class="scene" id="ballroomSearch">
-  <div class="content">
-    <p class="eyebrow">A HIDDEN MESSAGE</p>
-    <h2>THE FAMILY CREST</h2>
-
-    <div class="story-text">
-      <p>
-        You lift the invitation and notice a symbol
-        carved into the wooden table beneath it.
-      </p>
-
-      <p>
-        It is the Ravenscroft family crest.
-      </p>
-
-      <p>
-        A small compartment opens when you press
-        the center of the carving.
-      </p>
-
-      <p>
-        Inside is a brass key and a folded note:
-      </p>
-
-      <p><em>
-        "The truth lies behind the portrait.
-        Only the heir may enter."
-      </em></p>
-    </div>
-
-    <button onclick="showScene('hiddenRoom')">FOLLOW THE MESSAGE</button>
-  </div>
-</section>
-
-
-<!-- HIDDEN ROOM -->
-
-<section class="scene" id="hiddenRoom">
-  <div class="content">
-    <p class="eyebrow">CHAPTER III</p>
-    <h2>BEHIND THE WALLS</h2>
-
-    <div class="story-text">
-      <p>
-        You discover a narrow passage hidden behind
-        a large portrait in the upstairs hallway.
-      </p>
-
-      <p>
-        The brass key fits a small lock.
-        The door opens with a terrible creak.
-      </p>
-
-      <p>
-        Inside is a forgotten room.
-        Its walls are covered in old portraits,
-        family records, and newspaper clippings.
-      </p>
-
-      <p>
-        At the center of the room is a large portrait
-        of a woman who looks remarkably like you.
-      </p>
-
-      <p>
-        Beneath it is a letter addressed to the
-        Ravenscroft heir.
-      </p>
-    </div>
-
-    <button onclick="showScene('truth')">READ THE LETTER</button>
-  </div>
-</section>
-
-
-<!-- THE TRUTH -->
-
-<section class="scene" id="truth">
-  <div class="content">
-    <p class="eyebrow">THE RAVENSCROFT LEGACY</p>
-    <h2>THE HOUSE REMEMBERS</h2>
-
-    <div class="story-text">
-      <p>
-        The letter reveals that the Ravenscroft family
-        helped build Blackwood Manor's fortune.
-      </p>
-
-      <p>
-        Generations ago, the family made a secret agreement
-        with the original owner of the estate.
-      </p>
-
-      <p>
-        The agreement required an heir to return to the manor
-        whenever the house called.
-      </p>
-
-      <p>
-        Evelyn Blackwood discovered the truth and tried
-        to expose the arrangement.
-      </p>
-
-      <p>
-        She disappeared before she could tell anyone.
-      </p>
-
-      <p>
-        The final line of the letter reads:
-      </p>
-
-      <p><em>
-        "The house does not want your fortune, Sebastian.
-        It wants your place."
-      </em></p>
-    </div>
-
-    <button onclick="showScene('finalChoice')">FACE THE HOST</button>
-  </div>
-</section>
-
-
-<!-- FINAL CHOICE -->
-
-<section class="scene" id="finalChoice">
-  <div class="content">
-    <p class="eyebrow">THE FINAL CHAPTER</p>
-    <h1>THE LAST DECISION</h1>
-
-    <div class="story-text">
-      <p>
-        You return to the entrance hall.
-        The five guests are gathered beneath the staircase.
-      </p>
-
-      <p>
-        The Host stands before the locked doors.
-        The truth is finally within reach.
-      </p>
-
-      <p><span class="character-name">THE HOST:</span>
-      "Sebastian Ravenscroft. The heir has finally returned."
-      </p>
-
-      <p>
-        "You have discovered what your family tried
-        so desperately to hide."
-      </p>
-
-      <p>
-        "Now you must decide what happens next."
-      </p>
-    </div>
-
-    <div class="choice-container">
-      <div class="choice" onclick="showScene('endingTruth')">
-        <h3>REVEAL THE TRUTH</h3>
-        <p>Expose the secrets and free the guests.</p>
-      </div>
-
-      <div class="choice" onclick="showScene('endingHost')">
-        <h3>ACCEPT THE INHERITANCE</h3>
-        <p>Take the Host's place and claim the manor.</p>
-      </div>
-
-      <div class="choice" onclick="showScene('endingCycle')">
-        <h3>WALK AWAY</h3>
-        <p>Leave the past buried and abandon the mystery.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ENDING ONE -->
-
-<section class="scene" id="endingTruth">
-  <div class="content">
-    <p class="eyebrow">ENDING I</p>
-    <h1 class="ending-title">TRUTH UNCOVERED</h1>
-    <div class="divider"></div>
-
-    <div class="story-text">
-      <p>
-        You step forward and reveal everything.
-        The Ravenscroft agreement, Evelyn's disappearance,
-        and the true purpose of the gathering.
-      </p>
-
-      <p>
-        The guests stand together.
-        Theodore unlocks the doors while Ava and Emily
-        help the others escape.
-      </p>
-
-      <p>
-        The Host watches silently as the mansion begins
-        to tremble.
-      </p>
-
-      <p>
-        For the first time in generations, the Ravenscroft
-        heir has refused the house.
-      </p>
-
-      <p>
-        As you leave Blackwood Manor, the first light
-        of morning breaks through the trees.
-      </p>
-
-      <p><em>
-        Some legacies are meant to be broken.
-      </em></p>
-    </div>
-
-    <button onclick="restartGame()">PLAY AGAIN</button>
-  </div>
-</section>
-
-
-<!-- ENDING TWO -->
-
-<section class="scene" id="endingHost">
-  <div class="content">
-    <p class="eyebrow">ENDING II</p>
-    <h1 class="ending-title">THE NEW HOST</h1>
-    <div class="divider"></div>
-
-    <div class="story-text">
-      <p>
-        You look around the room.
-        Wealth, power, and an entire estate are within reach.
-      </p>
-
-      <p>
-        You accept the Host's offer.
-      </p>
-
-      <p>
-        The guests watch as the Host places a golden key
-        into your hand.
-      </p>
-
-      <p><span class="character-name">THE HOST:</span>
-      "Blackwood Manor has waited a very long time
-      for its next master."
-      </p>
-
-      <p>
-        The doors close behind the guests.
-        You take your place at the top of the staircase.
-      </p>
-
-      <p>
-        Outside, another carriage approaches.
-        Another invitation is being prepared.
-      </p>
-
-      <p><em>
-        The house has a new master.
-      </em></p>
-    </div>
-
-    <button onclick="restartGame()">PLAY AGAIN</button>
-  </div>
-</section>
-
-
-<!-- ENDING THREE -->
-
-<section class="scene" id="endingCycle">
-  <div class="content">
-    <p class="eyebrow">ENDING III</p>
-    <h1 class="ending-title">THE LAST INVITATION</h1>
-    <div class="divider"></div>
-
-    <div class="story-text">
-      <p>
-        You turn away from the Host.
-        You refuse to become part of the family's history.
-      </p>
-
-      <p>
-        But as you approach the entrance, the doors
-        disappear into darkness.
-      </p>
-
-      <p>
-        The lights go out.
-        The bell rings once more.
-      </p>
-
-      <p>
-        When the lights return, the guests are gone.
-        The Host stands alone at the top of the staircase.
-      </p>
-
-      <p><span class="character-name">THE HOST:</span>
-      "Perhaps the next heir will be more willing."
-      </p>
-
-      <p>
-        Days later, a new envelope arrives at another
-        wealthy family's estate.
-      </p>
-
-      <p>
-        Inside is an invitation to Blackwood Manor.
-      </p>
-
-      <p><em>
-        The story begins again.
-      </em></p>
-    </div>
-
-    <button onclick="restartGame()">PLAY AGAIN</button>
   </div>
 </section>
 
@@ -1046,16 +366,188 @@ function showScene(sceneId) {
     scene.classList.remove("active");
   });
 
-  const nextScene = document.getElementById(sceneId);
+  document.getElementById(sceneId).classList.add("active");
+  window.scrollTo(0, 0);
 
-  if (nextScene) {
-    nextScene.classList.add("active");
-    window.scrollTo(0, 0);
+  if (sceneId === "arrival") {
+    startArrival();
+  }
+
+  if (sceneId === "guests") {
+    startGuestIntroductions();
   }
 }
 
-function restartGame() {
-  showScene("opening");
+
+// ARRIVAL DIALOGUE
+
+const arrivalLines = [
+  {
+    name: "NARRATOR",
+    text: "The carriage travels through a forest of towering trees. Rain taps against the windows as the road winds deeper into the darkness."
+  },
+  {
+    name: "NARRATOR",
+    text: "At last, through the thick fog, Blackwood Manor comes into view. Its enormous windows glow faintly against the night."
+  },
+  {
+    name: "SEBASTIAN RAVENSCROFT",
+    text: "So this is the place..."
+  },
+  {
+    name: "BUTLER",
+    text: "Mr. Ravenscroft. We have been expecting you."
+  },
+  {
+    name: "NARRATOR",
+    text: "The great entrance doors open. Beyond them lies a grand staircase, a glittering chandelier, and a gathering of strangers."
+  }
+];
+
+let arrivalIndex = 0;
+let typingTimer = null;
+let isTyping = false;
+let currentText = "";
+
+function startArrival() {
+  arrivalIndex = 0;
+  displayArrivalLine();
+}
+
+function displayArrivalLine() {
+  clearInterval(typingTimer);
+
+  const line = arrivalLines[arrivalIndex];
+
+  document.getElementById("characterName").textContent = line.name;
+
+  currentText = line.text;
+  document.getElementById("dialogueText").textContent = "";
+
+  isTyping = true;
+
+  let letterIndex = 0;
+
+  typingTimer = setInterval(() => {
+    document.getElementById("dialogueText").textContent +=
+      currentText.charAt(letterIndex);
+
+    letterIndex++;
+
+    if (letterIndex >= currentText.length) {
+      clearInterval(typingTimer);
+      isTyping = false;
+    }
+  }, 30);
+}
+
+function nextDialogue() {
+  if (isTyping) {
+    clearInterval(typingTimer);
+    document.getElementById("dialogueText").textContent = currentText;
+    isTyping = false;
+    return;
+  }
+
+  arrivalIndex++;
+
+  if (arrivalIndex < arrivalLines.length) {
+    displayArrivalLine();
+  } else {
+    showScene("guests");
+  }
+}
+
+
+// INTRODUCING THE GUESTS
+
+const guestLines = [
+  {
+    name: "NARRATOR",
+    text: "Inside the entrance hall, five guests have already gathered. Each belongs to a family of considerable wealth and influence."
+  },
+  {
+    name: "AVA VINE",
+    text: "Sebastian Ravenscroft. I was beginning to wonder whether you would actually come."
+  },
+  {
+    name: "SEBASTIAN RAVENSCROFT",
+    text: "And miss an invitation this mysterious? Hardly."
+  },
+  {
+    name: "EMILY FOX",
+    text: "I suppose none of us were given much of a choice. The invitation was rather... insistent."
+  },
+  {
+    name: "THEODORE BLACKWELL",
+    text: "Perhaps that is precisely why we are all here."
+  },
+  {
+    name: "REBECCA WHITEMORE",
+    text: "Has anyone else noticed that there are no family portraits in this entrance hall?"
+  },
+  {
+    name: "ALISTAIR GRAVES",
+    text: "An interesting observation. Especially for a house this old."
+  },
+  {
+    name: "NARRATOR",
+    text: "Before anyone can respond, a bell rings somewhere above the staircase."
+  }
+];
+
+let guestIndex = 0;
+let guestTypingTimer = null;
+let guestIsTyping = false;
+let guestCurrentText = "";
+
+function startGuestIntroductions() {
+  guestIndex = 0;
+  displayGuestLine();
+}
+
+function displayGuestLine() {
+  clearInterval(guestTypingTimer);
+
+  const line = guestLines[guestIndex];
+
+  document.getElementById("guestName").textContent = line.name;
+
+  guestCurrentText = line.text;
+  document.getElementById("guestText").textContent = "";
+
+  guestIsTyping = true;
+
+  let letterIndex = 0;
+
+  guestTypingTimer = setInterval(() => {
+    document.getElementById("guestText").textContent +=
+      guestCurrentText.charAt(letterIndex);
+
+    letterIndex++;
+
+    if (letterIndex >= guestCurrentText.length) {
+      clearInterval(guestTypingTimer);
+      guestIsTyping = false;
+    }
+  }, 30);
+}
+
+function nextGuestDialogue() {
+  if (guestIsTyping) {
+    clearInterval(guestTypingTimer);
+    document.getElementById("guestText").textContent = guestCurrentText;
+    guestIsTyping = false;
+    return;
+  }
+
+  guestIndex++;
+
+  if (guestIndex < guestLines.length) {
+    displayGuestLine();
+  } else {
+    alert("The next chapter of the story awaits.");
+  }
 }
 </script>
 
