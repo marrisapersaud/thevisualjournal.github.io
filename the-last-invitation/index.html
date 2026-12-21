@@ -400,58 +400,111 @@ button:hover {
 
 <!-- CHARACTER SELECTION GALLERY -->
 
-<section class="scene" id="characterScene">
+/* BLACKWOOD MANOR CHARACTER GALLERY */
 
-  <div class="content">
+#characterScene {
+  display: none;
+  min-height: 100vh;
+  padding: 35px 25px 55px;
+  background:
+    radial-gradient(ellipse at center, #50121c 0%, #300810 65%, #160509 100%);
+  overflow-y: auto;
+}
 
-    <p class="small-title">THE GUESTS OF BLACKWOOD MANOR</p>
+#characterScene .content {
+  max-width: 1250px;
+  width: 100%;
+  margin: 0 auto;
+}
 
-    <h1 class="gallery-heading">THE SIX GUESTS</h1>
+.gallery-heading {
+  font-family: 'Cinzel', serif;
+  font-size: 48px;
+  letter-spacing: 7px;
+  color: #e5c99c;
+  text-align: center;
+  margin-bottom: 10px;
+}
 
-    <p class="gallery-intro">
-      Six strangers. Six secrets. One invitation.
-    </p>
+.gallery-intro {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  font-style: italic;
+  color: #e0c8a8;
+  text-align: center;
+  margin: 15px 0 35px;
+}
 
-    <p class="instruction">
-      Choose the character whose story you wish to uncover.
-    </p>
+.character-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 35px;
+  max-width: 1150px;
+  margin: 35px auto;
+}
 
-    <div class="character-gallery">
+.portrait-card {
+  background: linear-gradient(145deg, #3c1b13, #10090a);
+  border: 5px ridge #b38a4d;
+  outline: 1px solid #e0bd7b;
+  outline-offset: 4px;
+  padding: 10px;
+  text-align: center;
+  color: #e9d4ad;
+  cursor: pointer;
+  transition: 0.35s ease;
+}
 
-      <div class="portrait-card" onclick="selectCharacter(this, 'Ava Vine')">
-        <div class="portrait-art">AVA VINE</div>
-        <h3>AVA VINE</h3>
-        <p>The Socialite</p>
-      </div>
+.portrait-card:hover,
+.portrait-card.selected {
+  transform: translateY(-6px);
+  border-color: #f2d59a;
+  box-shadow: 0 0 25px #e0b45b88;
+}
 
-      <div class="portrait-card" onclick="selectCharacter(this, 'Emily Fox')">
-        <div class="portrait-art">EMILY FOX</div>
-        <h3>EMILY FOX</h3>
-        <p>The Actress</p>
-      </div>
+.portrait-art {
+  height: 290px;
+  background:
+    radial-gradient(ellipse at center, #765044, #211116 75%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  color: #e7d0a7;
+  letter-spacing: 2px;
+}
 
-      <div class="portrait-card" onclick="selectCharacter(this, 'Theodore Blackwell')">
-        <div class="portrait-art">THEODORE BLACKWELL</div>
-        <h3>THEODORE BLACKWELL</h3>
-        <p>The Detective</p>
-      </div>
+.portrait-card h3 {
+  font-family: 'Cinzel', serif;
+  font-size: 17px;
+  margin: 12px 0 5px;
+  color: #e8cf9e;
+}
 
-      <div class="portrait-card" onclick="selectCharacter(this, 'Rebecca Whitemore')">
-        <div class="portrait-art">REBECCA WHITEMORE</div>
-        <h3>REBECCA WHITEMORE</h3>
-        <p>The Artist</p>
-      </div>
+.portrait-card p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-style: italic;
+  color: #d4b58b;
+}
 
-      <div class="portrait-card" onclick="selectCharacter(this, 'Sebastian Ravenscroft')">
-        <div class="portrait-art">SEBASTIAN RAVENSCROFT</div>
-        <h3>SEBASTIAN RAVENSCROFT</h3>
-        <p>The Heir</p>
-      </div>
+#selectedMessage {
+  text-align: center;
+  color: #e8cf9e;
+  margin: 25px 0;
+}
 
-      <div class="portrait-card" onclick="selectCharacter(this, 'Alistair Graves')">
-        <div class="portrait-art">ALISTAIR GRAVES</div>
-        <h3>ALISTAIR GRAVES</h3>
-        <p>The Collector</p>
+@media (max-width: 700px) {
+  .character-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .portrait-art {
+    height: 200px;
+  }
+} 
       </div>
 
     </div>
