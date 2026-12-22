@@ -1,555 +1,696 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Last Invitation</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
 :root {
-  --gold: #c4a16c;
-  --ivory: #eee3d0;
-  --burgundy: #4b1723;
+  --wine:#4a101b; --wine2:#21070d; --gold:#c6a36a; --cream:#eee2cf;
+  --ink:#100b0d; --panel:rgba(15,9,12,.91);
 }
-
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#10090c;color:var(--cream);font-family:Georgia,"Times New Roman",serif}
+body{overflow:hidden}
+button{font:inherit}
+#game{position:relative;width:100%;height:100vh;min-height:560px;overflow:hidden;background:#21070d}
+#scene{
+ position:absolute;inset:0;background:#21070d center center/cover no-repeat;
+ transition:background-image .5s ease,opacity .5s ease;
 }
-
-body {
-  margin: 0;
-  background: #100b0d;
-  color: var(--ivory);
-  font-family: 'Cormorant Garamond', serif;
-}
-
-.scene {
-  display: none;
-  min-height: 100vh;
-  position: relative;
-  align-items: center;
-  justify-content: center;
-  padding: 35px 20px;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-.scene.active {
-  display: flex;
-}
-
-.scene::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(9,5,8,.68),
-    rgba(9,5,8,.43),
-    rgba(9,5,8,.68)
-  );
-}
-
-.content {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 850px;
-  text-align: center;
-  margin: auto;
-}
-
-.eyebrow {
-  font-family: 'Cinzel', serif;
-  font-size: 11px;
-  letter-spacing: 5px;
-  color: var(--gold);
-}
-
-h1 {
-  font-family: 'Cinzel', serif;
-  font-size: clamp(38px, 7vw, 76px);
-  font-weight: 500;
-  letter-spacing: 5px;
-  color: #f0dfc1;
-}
-
-.subtitle {
-  font-size: 23px;
-  font-style: italic;
-  color: #e0cdb1;
-}
-
-button {
-  padding: 13px 27px;
-  margin: 10px;
-  background: rgba(35,12,18,.85);
-  border: 1px solid var(--gold);
-  color: var(--ivory);
-  font-family: 'Cinzel', serif;
-  font-size: 11px;
-  letter-spacing: 2px;
-  cursor: pointer;
-  transition: .3s;
-}
-
-button:hover {
-  background: var(--burgundy);
-  box-shadow: 0 0 20px #c4a16c66;
-}
-
-.envelope {
-  width: 230px;
-  height: 150px;
-  margin: 40px auto;
-  background: linear-gradient(145deg,#702d3a,#300c17);
-  border: 2px solid var(--gold);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  box-shadow: 0 15px 40px #000b;
-  cursor: pointer;
-  transition: .3s;
-}
-
-.envelope:hover {
-  transform: translateY(-6px);
-}
-
-.seal {
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: #c4a16c;
-  color: #36121a;
-  font-family: 'Cinzel', serif;
-  font-size: 22px;
-  border: 3px double #694b2c;
-}
-
-.letter {
-  background: #dfd0b5;
-  color: #392720;
-  max-width: 700px;
-  width: 100%;
-  max-height: 72vh;
-  overflow-y: auto;
-  padding: 35px 42px;
-  border: 8px double #9b8264;
-  box-shadow: 0 15px 50px #000b;
-  text-align: left;
-}
-
-.letter h2 {
-  font-family: 'Cinzel', serif;
-  text-align: center;
-  font-size: 22px;
-  color: #57212a;
-}
-
-.letter p {
-  font-size: 18px;
-  line-height: 1.55;
-}
-
-.signature {
-  text-align: right;
-  font-style: italic;
-  margin-top: 30px;
-}
-
-.dialogue-area {
-  position: absolute;
-  z-index: 2;
-  left: 50%;
-  bottom: 35px;
-  transform: translateX(-50%);
-  width: min(900px, calc(100% - 35px));
-  background: rgba(15,9,12,.94);
-  border: 1px solid #a98759;
-  padding: 19px 25px;
-  text-align: left;
-  box-shadow: 0 8px 35px #000b;
-}
-
-.character-name {
-  color: var(--gold);
-  font-family: 'Cinzel', serif;
-  font-size: 12px;
-  letter-spacing: 3px;
-  margin-bottom: 9px;
-}
-
-.dialogue-text {
-  font-size: 19px;
-  line-height: 1.5;
-  min-height: 54px;
-  color: #eee2d0;
-}
-
-.dialogue-controls {
-  text-align: right;
-}
-
-.dialogue-controls button {
-  margin: 5px 0 0;
-}
-
-#opening {
-  background-image:
-    url("https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=2000&q=85");
-}
-
-#arrival {
-  background-image:
-    url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85");
-}
-
-#guests {
-  background-image:
-    url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85");
-}
-
-@media(max-width:600px) {
-  .letter {
-    padding: 22px;
-  }
-
-  .dialogue-area {
-    bottom: 15px;
-    padding: 15px;
-  }
-
-  .dialogue-text {
-    font-size: 17px;
-  }
+#scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,4,7,.48),rgba(8,4,7,.12) 55%,rgba(8,4,7,.5)),linear-gradient(0deg,rgba(5,3,5,.78),transparent 52%)}
+#scene.solid{background:#510d1c}
+#scene.solid::after{display:none}
+#vignette{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 150px 35px rgba(0,0,0,.65);z-index:1}
+#topline{position:absolute;top:20px;left:24px;right:24px;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:12px}
+#chapter{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#e0c99f;text-shadow:0 2px 8px #000}
+#soundNote{font-size:11px;letter-spacing:.12em;color:#d9c8b0;opacity:.8;text-align:right}
+#content{position:absolute;z-index:3;inset:0;display:flex;align-items:center;justify-content:center;padding:70px 22px 30px}
+.center-card{width:min(760px,94vw);text-align:center;background:rgba(13,7,10,.78);border:1px solid rgba(198,163,106,.58);padding:clamp(24px,5vw,56px);box-shadow:0 20px 80px #000}
+.kicker{color:var(--gold);font-size:11px;letter-spacing:.34em;text-transform:uppercase;margin-bottom:18px}
+h1{font-weight:400;letter-spacing:.13em;font-size:clamp(34px,7vw,76px);line-height:1.08;margin:0 0 18px;color:#f2e4d2}
+h2{font-size:clamp(25px,4vw,42px);font-weight:400;letter-spacing:.07em;margin:0 0 18px}
+.subtitle{font-style:italic;color:#d5c1aa;font-size:18px}
+.rule{width:100px;height:1px;background:var(--gold);margin:25px auto}
+#dialogue-wrap{position:absolute;z-index:5;left:50%;transform:translateX(-50%);bottom:24px;width:min(1000px,calc(100% - 34px))}
+#speaker{display:inline-block;background:rgba(70,13,26,.96);border:1px solid var(--gold);border-bottom:0;padding:9px 19px;color:#f0d9ad;letter-spacing:.12em;text-transform:uppercase;font-size:13px;min-width:140px}
+#dialogue{background:var(--panel);border:1px solid rgba(198,163,106,.75);padding:20px 24px;min-height:112px;display:flex;flex-direction:column;gap:16px;box-shadow:0 12px 40px #000}
+#line{font-size:clamp(16px,2vw,20px);line-height:1.55;white-space:pre-wrap}
+#controls{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.action{border:1px solid var(--gold);background:linear-gradient(#5a1826,#350b15);color:#f5e9d8;padding:12px 22px;letter-spacing:.08em;text-transform:uppercase;font-size:11px;cursor:pointer;transition:.2s}
+.action:hover{background:var(--gold);color:#160b0d}
+.action.secondary{background:rgba(20,12,14,.88)}
+.action.danger{border-color:#a94c50;background:#451016}
+.action:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#choices{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+#letter{max-height:54vh;overflow:auto;text-align:left;line-height:1.65;font-size:15px;color:#34251e;background:#e6d7bd;padding:clamp(20px,4vw,38px);box-shadow:0 14px 50px #000;border:8px double #a98a5b}
+#letter p{margin:0 0 13px}
+#letter .signature{text-align:right;margin-top:22px;font-style:italic}
+#letter strong{color:#281616}
+#timer{font-size:clamp(42px,8vw,72px);letter-spacing:.12em;color:#f0d9ad;text-shadow:0 3px 20px #000}
+#timer-label{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#d7c19f}
+#status{position:absolute;z-index:4;top:56px;right:25px;color:#e5d4bd;font-size:11px;letter-spacing:.12em;text-align:right;text-shadow:0 2px 8px #000}
+.hidden{display:none!important}
+#end-mark{font-size:12px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.small-note{font-size:12px;line-height:1.5;color:#c8b7a4;margin-top:16px}
+@media(max-width:600px){
+ #game{min-height:520px}
+ #topline{top:14px;left:14px;right:14px}
+ #content{padding:55px 12px 165px}
+ #dialogue-wrap{bottom:10px;width:calc(100% - 18px)}
+ #dialogue{padding:15px;min-height:120px}
+ #speaker{padding:7px 13px}
+ #status{top:42px;right:14px}
+ .action{padding:11px 15px}
 }
 </style>
 </head>
-
 <body>
-
-<!-- OPENING -->
-
-<section class="scene active" id="opening">
-  <div class="content">
-    <p class="eyebrow">AN INTERACTIVE MYSTERY</p>
-
-    <h1>THE LAST<br>INVITATION</h1>
-
-    <p class="subtitle">Some invitations should never be accepted.</p>
-
-    <p class="eyebrow">BLACKWOOD MANOR • AUTUMN 1897</p>
-
-    <div class="envelope" onclick="showScene('letter')">
-      <div class="seal">B</div>
-    </div>
-
-    <button onclick="showScene('letter')">
-      OPEN THE INVITATION
-    </button>
+<div id="game">
+  <div id="scene" class="solid"></div>
+  <div id="vignette"></div>
+  <div id="topline">
+    <div id="chapter">The Last Invitation</div>
+    <div id="soundNote">A GOTHIC MYSTERY</div>
   </div>
-</section>
-
-
-<!-- INVITATION LETTER -->
-
-<section class="scene" id="letter">
-  <div class="content">
-    <div class="letter">
-
-      <h2>THE RAVENSCROFT FAMILY</h2>
-
-      <p>To Mr. Sebastian Ravenscroft,</p>
-
-      <p>
-        It is with the greatest pleasure that I extend to you
-        an invitation to Blackwood Manor, a residence long
-        associated with the oldest and most distinguished
-        families in England.
-      </p>
-
-      <p>
-        You have been selected to attend an intimate gathering
-        of individuals whose names, fortunes, and histories
-        are known throughout society.
-      </p>
-
-      <p>
-        Your presence is not merely requested. It is expected.
-      </p>
-
-      <p>
-        There are matters concerning your family inheritance
-        that deserve your attention. Matters that cannot be
-        discussed through letters or entrusted to ordinary
-        conversation.
-      </p>
-
-      <p>
-        Six guests shall gather beneath the roof of Blackwood
-        Manor. Each has been invited for a reason. Each carries
-        a secret.
-      </p>
-
-      <p>
-        You will find your carriage waiting at the appointed
-        hour. Please arrive before the final bell.
-      </p>
-
-      <p>
-        Some truths are better left buried. Others have a way
-        of finding their heirs.
-      </p>
-
-      <p class="signature">
-        Yours faithfully,<br>
-        The Host of Blackwood Manor
-      </p>
-
+  <div id="status" class="hidden"></div>
+  <main id="content"></main>
+  <section id="dialogue-wrap" class="hidden" aria-live="polite">
+    <div id="speaker">Narrator</div>
+    <div id="dialogue">
+      <div id="line"></div>
+      <div id="controls">
+        <button class="action" id="next">Continue</button>
+      </div>
     </div>
-
-    <button onclick="showScene('arrival')">
-      ACCEPT INVITATION
-    </button>
-  </div>
-</section>
-
-
-<!-- ARRIVAL AT BLACKWOOD MANOR -->
-
-<section class="scene" id="arrival">
-  <div class="content"></div>
-
-  <div class="dialogue-area">
-    <div class="character-name" id="characterName"></div>
-
-    <div class="dialogue-text" id="dialogueText"></div>
-
-    <div class="dialogue-controls">
-      <button id="continueButton" onclick="nextDialogue()">
-        CONTINUE →
-      </button>
-    </div>
-  </div>
-</section>
-
-
-<!-- THE GUESTS -->
-
-<section class="scene" id="guests">
-  <div class="content"></div>
-
-  <div class="dialogue-area">
-    <div class="character-name" id="guestName"></div>
-
-    <div class="dialogue-text" id="guestText"></div>
-
-    <div class="dialogue-controls">
-      <button id="guestContinue" onclick="nextGuestDialogue()">
-        CONTINUE →
-      </button>
-    </div>
-  </div>
-</section>
-
+  </section>
+</div>
 
 <script>
-function showScene(sceneId) {
-  document.querySelectorAll(".scene").forEach(scene => {
-    scene.classList.remove("active");
+/* THE LAST INVITATION
+   Keep these five image files in the same folder as index.html.
+*/
+const SCENES = {
+  exterior: "manor-exterior.jpg",
+  hall: "entrance-hall.jpg",
+  dining: "dining-room.jpg",
+  library: "library.jpg",
+  study: "study.jpg"
+};
+
+const invitation = [
+  "To my esteemed guests,",
+  "It is with great pleasure that I invite you to Blackwood Manor, an estate recently inherited through the passing of a distant relative.",
+  "Having little use for such a grand residence on my own, I have decided to open its doors for one extraordinary evening. And what better occasion than a gathering of distinguished individuals such as yourselves?",
+  "Each of you has been chosen for a particular reason. Though you may not know one another, I assure you that your presence here is no coincidence.",
+  "The manor lies deep within the woods, far from the distractions of the outside world. Its whereabouts are not easily discovered, and ordinary directions will be of little use.",
+  "On the evening of your arrival, my carriage will be sent to collect you. Follow its driver, and do not stray from the path.",
+  "Once you reach Blackwood Manor, you will understand why this gathering could take place nowhere else.",
+  "I do hope you will join me.",
+  "An evening of secrets awaits.",
+  "Your host,",
+  "The Master of Blackwood Manor"
+];
+
+const $ = id => document.getElementById(id);
+const sceneEl = $("scene");
+const content = $("content");
+const dialogueWrap = $("dialogue-wrap");
+
+let currentLines = [];
+let lineIndex = 0;
+let typingTimer = null;
+let typing = false;
+let typeText = "";
+let countdownInterval = null;
+
+function setBackground(key, solid=false) {
+  sceneEl.classList.toggle("solid", solid);
+  sceneEl.style.backgroundImage = solid ? "none" : `url("${SCENES[key]}")`;
+}
+
+function clearTimer() {
+  if (countdownInterval) clearInterval(countdownInterval);
+  countdownInterval = null;
+}
+
+function hideDialogue() {
+  dialogueWrap.classList.add("hidden");
+}
+
+function showDialogue() {
+  dialogueWrap.classList.remove("hidden");
+}
+
+function setChapter(name) {
+  $("chapter").textContent = name;
+}
+
+function showStatus(text="") {
+  $("status").textContent = text;
+  $("status").classList.toggle("hidden", !text);
+}
+
+function panel(html) {
+  hideDialogue();
+  content.innerHTML = `<div class="center-card">${html}</div>`;
+}
+
+function button(label, fn, cls="") {
+  const b = document.createElement("button");
+  b.className = `action ${cls}`;
+  b.textContent = label;
+  b.addEventListener("click", fn);
+  return b;
+}
+
+function choices(items) {
+  const wrap = document.createElement("div");
+  wrap.id = "choices";
+  items.forEach(item => {
+    wrap.appendChild(button(item.label, item.action, item.cls || ""));
+  });
+  content.querySelector(".center-card")?.appendChild(wrap);
+}
+
+function startDialogue(lines, onDone) {
+  clearTimeout(typingTimer);
+  // Clear the previous letter or title card before the next scene.
+  content.innerHTML = "";
+  currentLines = lines;
+  lineIndex = 0;
+  showDialogue();
+  showLine(onDone);
+}
+
+function showLine(onDone) {
+  if (lineIndex >= currentLines.length) {
+    $("next").textContent = "Continue";
+    $("next").onclick = () => onDone ? onDone() : null;
+    return;
+  }
+
+  const entry = currentLines[lineIndex];
+  $("speaker").textContent = entry.speaker || "Narrator";
+  typeText = entry.text;
+  $("line").textContent = "";
+  typing = true;
+  $("next").textContent = "Skip";
+
+  $("next").onclick = () => {
+    if (typing) {
+      clearTimeout(typingTimer);
+      $("line").textContent = typeText;
+      typing = false;
+      $("next").textContent = "Continue";
+    } else {
+      lineIndex++;
+      if (lineIndex < currentLines.length) {
+        showLine(onDone);
+      } else {
+        $("next").textContent = "Continue";
+        $("next").onclick = () => onDone ? onDone() : null;
+      }
+    }
+  };
+
+  let i = 0;
+  const tick = () => {
+    if (i < typeText.length) {
+      $("line").textContent += typeText.charAt(i++);
+      typingTimer = setTimeout(tick, 24);
+    } else {
+      typing = false;
+      $("next").textContent = "Continue";
+    }
+  };
+  tick();
+}
+
+function goToTitle() {
+  clearTimer();
+  setBackground(null, true);
+  setChapter("The Last Invitation");
+  showStatus("");
+  panel(`
+    <div class="kicker">A gothic mystery</div>
+    <h1>THE LAST<br>INVITATION</h1>
+    <div class="rule"></div>
+    <div class="subtitle">An invitation awaits you.</div>
+  `);
+  choices([{label:"Begin",action:showInvitation}]);
+}
+
+function showInvitation() {
+  setBackground(null, true);
+  setChapter("The Invitation");
+  panel(`<div class="kicker">A letter sealed in wax</div><div id="letter"></div>`);
+
+  const letter = $("letter");
+  invitation.forEach((p,i) => {
+    const para = document.createElement("p");
+    if (i===0) para.innerHTML = "<strong>To my esteemed guests,</strong>";
+    else if (i===8) para.innerHTML = "<strong><em>An evening of secrets awaits.</em></strong>";
+    else if (i===10) para.innerHTML = "<strong>The Master of Blackwood Manor</strong>";
+    else if (i===9) para.innerHTML = "<em>Your host,</em>";
+    else para.textContent = p;
+    letter.appendChild(para);
   });
 
-  document.getElementById(sceneId).classList.add("active");
-  window.scrollTo(0, 0);
-
-  if (sceneId === "arrival") {
-    startArrival();
-  }
-
-  if (sceneId === "guests") {
-    startGuestIntroductions();
-  }
+  choices([{label:"Accept Invitation",action:arrival}]);
 }
 
-
-// ARRIVAL DIALOGUE
-
-const arrivalLines = [
-  {
-    name: "NARRATOR",
-    text: "The carriage travels through a forest of towering trees. Rain taps against the windows as the road winds deeper into the darkness."
-  },
-  {
-    name: "NARRATOR",
-    text: "At last, through the thick fog, Blackwood Manor comes into view. Its enormous windows glow faintly against the night."
-  },
-  {
-    name: "SEBASTIAN RAVENSCROFT",
-    text: "So this is the place..."
-  },
-  {
-    name: "BUTLER",
-    text: "Mr. Ravenscroft. We have been expecting you."
-  },
-  {
-    name: "NARRATOR",
-    text: "The great entrance doors open. Beyond them lies a grand staircase, a glittering chandelier, and a gathering of strangers."
-  }
-];
-
-let arrivalIndex = 0;
-let typingTimer = null;
-let isTyping = false;
-let currentText = "";
-
-function startArrival() {
-  arrivalIndex = 0;
-  displayArrivalLine();
+function arrival() {
+  setBackground("exterior");
+  setChapter("Chapter I — Arrival");
+  startDialogue([
+    {speaker:"Narrator",text:"After a long journey, the carriage finally comes to a halt."},
+    {speaker:"Sebastian Ravenscroft",text:"So, this is the place."},
+    {speaker:"Narrator",text:"Sebastian steps out, looks toward the estate, and approaches the entrance."}
+  ], entranceHall);
 }
 
-function displayArrivalLine() {
-  clearInterval(typingTimer);
+function entranceHall() {
+  setBackground("hall");
+  setChapter("Chapter II — The Other Guests");
+  startDialogue([
+    {speaker:"Narrator",text:"Sebastian enters the entrance hall and discovers five other guests waiting inside."},
+    {speaker:"Ava Vine",text:"Well, another guest. How lovely."},
+    {speaker:"Emily Fox",text:"I was beginning to think I was the only one invited."},
+    {speaker:"Theodore Blackwell",text:"Strange gathering, isn't it?"},
+    {speaker:"Rebecca Whitemore",text:"There's something unsettling about this place."},
+    {speaker:"Alistair Graves",text:"Some things are better left undisturbed."},
+    {speaker:"Sebastian Ravenscroft",text:"And what exactly brings all of you here?"},
+    {speaker:"Ava Vine",text:"Apparently, the same mysterious invitation."},
+    {speaker:"Narrator",text:"Suddenly, the heavy entrance doors slam shut."},
+    {speaker:"Mysterious Voice",text:"Welcome."},
+    {speaker:"Mysterious Voice",text:"Please, make your way to the dining room. Your evening is about to begin."}
+  ], diningRoom);
+}
 
-  const line = arrivalLines[arrivalIndex];
+function diningRoom() {
+  setBackground("dining");
+  setChapter("Chapter III — Truth or Dare");
+  startDialogue([
+    {speaker:"Narrator",text:"The six guests enter the dining room. Six glasses filled with a mysterious green liquid sit along the long table."},
+    {speaker:"Narrator",text:"The doors slam shut and lock."},
+    {speaker:"Emily Fox",text:"Wait! Did those doors just lock?"},
+    {speaker:"Theodore Blackwell",text:"Someone doesn't want us leaving."},
+    {speaker:"Narrator",text:"A letter rests on the table."}
+  ], truthDareLetter);
+}
 
-  document.getElementById("characterName").textContent = line.name;
+function truthDareLetter() {
+  panel(`
+    <div class="kicker">A message from the host</div>
+    <div id="letter">
+      <p><strong>My dear guests,</strong></p>
+      <p>I hope you are enjoying your evening.</p>
+      <p>Every gathering needs a little entertainment, wouldn't you agree?</p>
+      <p>Tonight, you will play a game of <strong>Truth or Dare</strong>.</p>
+      <p>Each of you must make a choice.</p>
+      <p>Choose <strong>Truth</strong>, and reveal a secret you have kept hidden.</p>
+      <p>Choose <strong>Dare</strong>, and drink the mysterious liquid prepared before you.</p>
+      <p>There is no room for hesitation. Every guest must participate.</p>
+      <p><strong>Let the games begin.</strong></p>
+      <p class="signature">Your Host</p>
+    </div>
+  `);
+  choices([{label:"Continue",action:truthDareReactions}]);
+}
 
-  currentText = line.text;
-  document.getElementById("dialogueText").textContent = "";
+function truthDareReactions() {
+  setBackground("dining");
+  startDialogue([
+    {speaker:"Rebecca Whitemore",text:"Is this supposed to be some kind of joke?"},
+    {speaker:"Alistair Graves",text:"I wouldn't be so certain."},
+    {speaker:"Ava Vine",text:"Well, I certainly didn't come here to play children's games."},
+    {speaker:"Theodore Blackwell",text:"We should be careful. We don't know what that liquid contains."},
+    {speaker:"Mysterious Voice",text:"Every guest must make a choice."},
+    {speaker:"Narrator",text:"The other guests make their choices. It is Sebastian's turn."}
+  ], sebastianTruthDare);
+}
 
-  isTyping = true;
+function sebastianTruthDare() {
+  hideDialogue();
+  panel(`
+    <div class="kicker">Your first decision</div>
+    <h2>Truth or Dare?</h2>
+    <p class="subtitle">Every choice has a consequence.</p>
+  `);
+  choices([
+    {label:"Choose Truth",action:truthChoice},
+    {label:"Choose Dare",action:dareChoice,cls:"danger"}
+  ]);
+}
 
-  let letterIndex = 0;
+function dareChoice() {
+  setBackground("dining");
+  setChapter("Game Over");
+  startDialogue([
+    {speaker:"Narrator",text:"Sebastian picks up his glass and drinks the mysterious green liquid."},
+    {speaker:"Narrator",text:"Moments later, he begins to feel its effects. His glass was poisoned."},
+    {speaker:"Narrator",text:"Sebastian Ravenscroft has made his final choice."}
+  ], () => endingScreen("GAME OVER","Sebastian chose Dare. The poisoned drink ended his story.","Restart",goToTitle));
+}
 
-  typingTimer = setInterval(() => {
-    document.getElementById("dialogueText").textContent +=
-      currentText.charAt(letterIndex);
+function truthChoice() {
+  setBackground("dining");
+  startDialogue([
+    {speaker:"Mysterious Voice",text:"Very well, Mr. Ravenscroft. Tell us… what is the one thing you fear most?"},
+    {speaker:"Sebastian Ravenscroft",text:"Being forgotten."},
+    {speaker:"Ava Vine",text:"Forgotten? You're a Ravenscroft. Your family name has been around for generations."},
+    {speaker:"Sebastian Ravenscroft",text:"Names fade, Ava. Eventually, everyone becomes nothing more than a distant memory."},
+    {speaker:"Narrator",text:"For a moment, the room falls silent. The others exchange uneasy glances."}
+  ], doorsOpen);
+}
 
-    letterIndex++;
+function doorsOpen() {
+  setBackground("dining");
+  startDialogue([
+    {speaker:"Narrator",text:"After every guest has made a choice, the dining room doors unlock and slowly open."},
+    {speaker:"Mysterious Voice",text:"Well done, my dear guests. You have completed your first little game."},
+    {speaker:"Mysterious Voice",text:"You are all free to leave this room. However, if you wish to leave this manor, there is one final condition."},
+    {speaker:"Mysterious Voice",text:"Every guest must reveal their secrets. Not the little truths you shared tonight. I want the secrets you have spent your entire lives hiding."},
+    {speaker:"Mysterious Voice",text:"You were each invited here for a reason. And until every secret has been revealed, none of you will leave Blackwood Manor."},
+    {speaker:"Narrator",text:"This was never simply a dinner party. Every guest has something to hide."}
+  ], threeHoursLater);
+}
 
-    if (letterIndex >= currentText.length) {
-      clearInterval(typingTimer);
-      isTyping = false;
+function threeHoursLater() {
+  setBackground(null,true);
+  setChapter("Three Hours Later");
+  panel(`
+    <div class="kicker">Later that night</div>
+    <h2>THREE HOURS LATER</h2>
+    <p class="subtitle">The silence inside Blackwood Manor grows heavier.</p>
+  `);
+  choices([{label:"Continue",action:libraryCountdown}]);
+}
+
+function libraryCountdown() {
+  setBackground("library");
+  setChapter("Chapter IV — The Library");
+  startDialogue([
+    {speaker:"Narrator",text:"The guests have spent three hours in the library. Nobody has revealed their real secrets."},
+    {speaker:"Mysterious Voice",text:"My dear guests, you have ten minutes. Someone must reveal a secret before the time runs out."},
+    {speaker:"Narrator",text:"The guests argue, but nobody confesses."}
+  ], startTenMinuteTimer);
+}
+
+function startTenMinuteTimer() {
+  hideDialogue();
+  panel(`
+    <div class="kicker">The host is waiting</div>
+    <div id="timer-label">Time remaining</div>
+    <div id="timer">10:00</div>
+    <p class="small-note">The countdown can be skipped for a quicker play-through.</p>
+  `);
+
+  let left=600;
+  updateTimer(left);
+  clearTimer();
+
+  countdownInterval=setInterval(()=>{
+    left--;
+    updateTimer(left);
+    if(left<=0){
+      clearTimer();
+      lightsOut();
     }
-  }, 30);
+  },1000);
+
+  choices([{label:"Skip countdown",action:()=>{
+    clearTimer();
+    lightsOut();
+  },cls:"secondary"}]);
 }
 
-function nextDialogue() {
-  if (isTyping) {
-    clearInterval(typingTimer);
-    document.getElementById("dialogueText").textContent = currentText;
-    isTyping = false;
-    return;
-  }
-
-  arrivalIndex++;
-
-  if (arrivalIndex < arrivalLines.length) {
-    displayArrivalLine();
-  } else {
-    showScene("guests");
-  }
+function updateTimer(seconds) {
+  const el=$("timer");
+  if(el) el.textContent=`${String(Math.floor(seconds/60)).padStart(2,"0")}:${String(seconds%60).padStart(2,"0")}`;
 }
 
-
-// INTRODUCING THE GUESTS
-
-const guestLines = [
-  {
-    name: "NARRATOR",
-    text: "Inside the entrance hall, five guests have already gathered. Each belongs to a family of considerable wealth and influence."
-  },
-  {
-    name: "AVA VINE",
-    text: "Sebastian Ravenscroft. I was beginning to wonder whether you would actually come."
-  },
-  {
-    name: "SEBASTIAN RAVENSCROFT",
-    text: "And miss an invitation this mysterious? Hardly."
-  },
-  {
-    name: "EMILY FOX",
-    text: "I suppose none of us were given much of a choice. The invitation was rather... insistent."
-  },
-  {
-    name: "THEODORE BLACKWELL",
-    text: "Perhaps that is precisely why we are all here."
-  },
-  {
-    name: "REBECCA WHITEMORE",
-    text: "Has anyone else noticed that there are no family portraits in this entrance hall?"
-  },
-  {
-    name: "ALISTAIR GRAVES",
-    text: "An interesting observation. Especially for a house this old."
-  },
-  {
-    name: "NARRATOR",
-    text: "Before anyone can respond, a bell rings somewhere above the staircase."
-  }
-];
-
-let guestIndex = 0;
-let guestTypingTimer = null;
-let guestIsTyping = false;
-let guestCurrentText = "";
-
-function startGuestIntroductions() {
-  guestIndex = 0;
-  displayGuestLine();
+function lightsOut() {
+  setBackground(null,true);
+  setChapter("The Library");
+  panel(`
+    <div class="kicker">The countdown has ended</div>
+    <h2>THE LIGHTS GO OUT</h2>
+    <p class="subtitle">A scream cuts through the darkness.</p>
+  `);
+  choices([{label:"Continue",action:rebeccaFound}]);
 }
 
-function displayGuestLine() {
-  clearInterval(guestTypingTimer);
-
-  const line = guestLines[guestIndex];
-
-  document.getElementById("guestName").textContent = line.name;
-
-  guestCurrentText = line.text;
-  document.getElementById("guestText").textContent = "";
-
-  guestIsTyping = true;
-
-  let letterIndex = 0;
-
-  guestTypingTimer = setInterval(() => {
-    document.getElementById("guestText").textContent +=
-      guestCurrentText.charAt(letterIndex);
-
-    letterIndex++;
-
-    if (letterIndex >= guestCurrentText.length) {
-      clearInterval(guestTypingTimer);
-      guestIsTyping = false;
-    }
-  }, 30);
+function rebeccaFound() {
+  setBackground("library");
+  startDialogue([
+    {speaker:"Narrator",text:"The lights return. Rebecca Whitemore is lying on the floor. She has been stabbed."},
+    {speaker:"Emily Fox",text:"OH MY GOD! REBECCA!"},
+    {speaker:"Ava Vine",text:"What happened to her?!"},
+    {speaker:"Theodore Blackwell",text:"Everyone, stay where you are!"},
+    {speaker:"Sebastian Ravenscroft",text:"But... we were all here. Who did this?"},
+    {speaker:"Narrator",text:"Rebecca Whitemore, the Artist, is dead. But who stabbed her? The killer remains unknown."}
+  ], oneHourLater);
 }
 
-function nextGuestDialogue() {
-  if (guestIsTyping) {
-    clearInterval(guestTypingTimer);
-    document.getElementById("guestText").textContent = guestCurrentText;
-    guestIsTyping = false;
-    return;
-  }
-
-  guestIndex++;
-
-  if (guestIndex < guestLines.length) {
-    displayGuestLine();
-  } else {
-    alert("The next chapter of the story awaits.");
-  }
+function oneHourLater() {
+  setBackground("library");
+  setChapter("One Hour Later");
+  startDialogue([
+    {speaker:"Narrator",text:"One hour later, Rebecca's death has shaken the remaining guests. They begin revealing their secrets because they fear being next."},
+    {speaker:"Alistair Graves",text:"Very well. I suppose there's no point hiding it anymore."},
+    {speaker:"Ava Vine",text:"What exactly are you talking about?"},
+    {speaker:"Alistair Graves",text:"I've made a fortune selling antiques. But not everything I've sold was what I claimed it to be."},
+    {speaker:"Theodore Blackwell",text:"Explain."},
+    {speaker:"Alistair Graves",text:"I've stolen from my own clients. Replaced priceless pieces with fakes. And sold worthless objects for extraordinary sums."},
+    {speaker:"Emily Fox",text:"You robbed people who trusted you?"},
+    {speaker:"Alistair Graves",text:"I prefer to call it business."},
+    {speaker:"Narrator",text:"Alistair's confession leaves the others questioning how far his greed has taken him."}
+  ], studyScene);
 }
+
+function studyScene() {
+  setBackground("study");
+  setChapter("Chapter V — The Chosen One");
+  startDialogue([
+    {speaker:"Narrator",text:"Sebastian leaves the library and enters the study. A letter rests on the desk."}
+  ], studyLetter);
+}
+
+function studyLetter() {
+  panel(`
+    <div class="kicker">A private message</div>
+    <div id="letter">
+      <p><strong>Dear Mr. Ravenscroft,</strong></p>
+      <p>Of all the guests who have entered my manor tonight, you are the one I have been waiting for.</p>
+      <p><strong>You are the chosen one.</strong></p>
+      <p>I have a rather interesting proposition for you.</p>
+      <p>You may join me and become part of the game. Together, we can continue what has already begun.</p>
+      <p>You must understand that none of your fellow guests will survive this night.</p>
+      <p>But you have a choice.</p>
+      <p>You have <strong>twenty minutes</strong> to decide whether you will join me or remain with the others.</p>
+      <p>Choose carefully, Sebastian. Some opportunities only come once.</p>
+      <p class="signature">Your Host</p>
+    </div>
+  `);
+  choices([{label:"Continue",action:studyCountdown}]);
+}
+
+function studyCountdown() {
+  panel(`
+    <div class="kicker">A decision awaits</div>
+    <div id="timer-label">Time to decide</div>
+    <div id="timer">20:00</div>
+    <p class="small-note">Before Sebastian can decide, a scream comes from the library.</p>
+  `);
+
+  let left=1200;
+  updateTimer(left);
+  clearTimer();
+
+  countdownInterval=setInterval(()=>{
+    left--;
+    updateTimer(left);
+    if(left<=0) clearTimer();
+  },1000);
+
+  choices([{label:"Run back to the library",action:avaPoisoned}]);
+}
+
+function avaPoisoned() {
+  clearTimer();
+  setBackground("library");
+  setChapter("Chapter VI — Poison");
+  startDialogue([
+    {speaker:"Narrator",text:"Sebastian rushes back to the library and finds Ava on the floor, struggling and clutching her throat. A bowl of berries sits nearby."},
+    {speaker:"Emily Fox",text:"Someone help her! She's been poisoned!"},
+    {speaker:"Theodore Blackwell",text:"What did she eat?"},
+    {speaker:"Alistair Graves",text:"The berries... she ate the berries."},
+    {speaker:"Sebastian Ravenscroft",text:"Ava! Can you hear me?"},
+    {speaker:"Emily Fox",text:"We need to do something!"},
+    {speaker:"Theodore Blackwell",text:"Nobody else touch those berries."},
+    {speaker:"Narrator",text:"Another guest is in danger. The host seems one step ahead of them."}
+  ], nextGameAnnouncement);
+}
+
+function nextGameAnnouncement() {
+  setBackground("library");
+  setChapter("Chapter VII — The Next Game");
+  startDialogue([
+    {speaker:"Mysterious Voice",text:"My dear guests, I hope you're ready for another game."},
+    {speaker:"Theodore Blackwell",text:"You've already killed someone. What more do you want?"},
+    {speaker:"Mysterious Voice",text:"Oh, Detective. The evening is far from over."},
+    {speaker:"Mysterious Voice",text:"Every guest will write their name on a piece of paper and place it inside a cup."},
+    {speaker:"Mysterious Voice",text:"Two names will be drawn. Those two guests will be placed in separate electrically wired chairs."},
+    {speaker:"Mysterious Voice",text:"Two other guests will be selected to save them. To free their partners, they must solve a riddle."},
+    {speaker:"Mysterious Voice",text:"Choose your answers carefully. Their lives depend on you."},
+    {speaker:"Emily Fox",text:"You expect us to play another one of your games?"},
+    {speaker:"Alistair Graves",text:"It seems we don't have much of a choice."},
+    {speaker:"Sebastian Ravenscroft",text:"And what happens if they fail to solve the riddle?"},
+    {speaker:"Mysterious Voice",text:"I suppose you'll have to find out."}
+  ], partnersChosen);
+}
+
+function partnersChosen() {
+  setBackground(null,true);
+  setChapter("The Next Game Begins");
+  panel(`
+    <div class="kicker">The names have been drawn</div>
+    <h2>THE NEXT GAME BEGINS</h2>
+    <p class="subtitle">Theodore Blackwell and Emily Fox are taken to separate electric chairs.</p>
+  `);
+  choices([{label:"Continue",action:chairChallenge}]);
+}
+
+function chairChallenge() {
+  setBackground("library");
+  setChapter("Chapter VIII — The Electric Chairs");
+  startDialogue([
+    {speaker:"Narrator",text:"Theodore Blackwell and Emily Fox are secured in separate electrically wired chairs."},
+    {speaker:"Emily Fox",text:"Sebastian! Please, you have to get me out of here!"},
+    {speaker:"Theodore Blackwell",text:"Don't panic, Emily. We need to think."},
+    {speaker:"Narrator",text:"Sebastian is paired with Emily. Alistair is paired with Theodore."},
+    {speaker:"Mysterious Voice",text:"Your partners' lives are now in your hands. Solve the riddle, and you may save them. Fail, and you will suffer the consequences."}
+  ], riddleScreen);
+}
+
+function riddleScreen() {
+  panel(`
+    <div class="kicker">The host's challenge</div>
+    <h2>SOLVE THE RIDDLE</h2>
+    <p class="subtitle">Sebastian must answer correctly to save Emily.</p>
+    <p class="small-note">The riddle is still a placeholder. These buttons let you test both story endings until we add your actual riddle.</p>
+  `);
+  choices([
+    {label:"Test correct answer",action:correctRiddle},
+    {label:"Test wrong answer",action:wrongRiddle,cls:"danger"}
+  ]);
+}
+
+function correctRiddle() {
+  setBackground("library");
+  setChapter("The Final Two");
+  startDialogue([
+    {speaker:"Narrator",text:"Sebastian solves the riddle. Emily's restraints release, and she escapes the chair."},
+    {speaker:"Narrator",text:"The other two chairs activate. Theodore and Alistair die."},
+    {speaker:"Emily Fox",text:"Sebastian... you saved me."},
+    {speaker:"Sebastian Ravenscroft",text:"We need to get out of here. Now."},
+    {speaker:"Narrator",text:"Only Sebastian and Emily remain together. The nightmare has taken another two lives."}
+  ], finalChoiceScene);
+}
+
+function wrongRiddle() {
+  setBackground("library");
+  setChapter("Game Over");
+  startDialogue([
+    {speaker:"Narrator",text:"Sebastian gives the wrong answer. The machine activates before he can save Emily."},
+    {speaker:"Narrator",text:"Sebastian and Emily are both eliminated."}
+  ],()=>endingScreen("GAME OVER","Sebastian's wrong answer costs both him and Emily their lives.","Restart",goToTitle));
+}
+
+function finalChoiceScene() {
+  setBackground("library");
+  setChapter("Chapter IX — The Final Choice");
+  startDialogue([
+    {speaker:"Narrator",text:"The manor falls silent. After everything they have endured, Sebastian and Emily are the last two guests left."},
+    {speaker:"Mysterious Voice",text:"Well, my dear Sebastian. It seems we are down to our final two."},
+    {speaker:"Emily Fox",text:"What does it want from us?"},
+    {speaker:"Mysterious Voice",text:"You have a choice to make, Mr. Ravenscroft. You may join me and leave Miss Fox behind. You may sacrifice yourself and allow her to live. Or you may refuse both offers..."},
+    {speaker:"Sebastian Ravenscroft",text:"And if I refuse?"},
+    {speaker:"Mysterious Voice",text:"Then neither of you will leave this manor alive."},
+    {speaker:"Emily Fox",text:"Sebastian, don't listen to it. We can find another way."},
+    {speaker:"Mysterious Voice",text:"Choose carefully. This will be your final decision."}
+  ], finalChoices);
+}
+
+function finalChoices() {
+  panel(`
+    <div class="kicker">Your final decision</div>
+    <h2>WHO WILL SURVIVE?</h2>
+    <p class="subtitle">There is no turning back.</p>
+  `);
+  choices([
+    {label:"Join the Host — Leave Emily Behind",action:joinHost},
+    {label:"Sacrifice Yourself — Save Emily",action:sacrifice},
+    {label:"Refuse Both — Die Together",action:refuseBoth,cls:"danger"}
+  ]);
+}
+
+function joinHost() {
+  setBackground("library");
+  setChapter("Ending I");
+  startDialogue([
+    {speaker:"Sebastian Ravenscroft",text:"Very well. I'll join you."},
+    {speaker:"Emily Fox",text:"Sebastian? No! You can't leave me here!"},
+    {speaker:"Mysterious Voice",text:"An excellent choice, Mr. Ravenscroft."},
+    {speaker:"Narrator",text:"Sebastian walks away, leaving Emily behind."}
+  ],()=>endingScreen("THE HOST'S HEIR","Sebastian survives the night, but at the cost of Emily's life. He has become part of the very game that destroyed the others.","Play Again",goToTitle));
+}
+
+function sacrifice() {
+  setBackground("library");
+  setChapter("Ending II");
+  startDialogue([
+    {speaker:"Sebastian Ravenscroft",text:"I'm not joining you. If someone has to die tonight, let it be me."},
+    {speaker:"Emily Fox",text:"Sebastian, please! Don't do this!"},
+    {speaker:"Sebastian Ravenscroft",text:"You deserve the chance to live, Emily."},
+    {speaker:"Narrator",text:"Sebastian sacrifices himself so Emily can leave Blackwood Manor."}
+  ],()=>endingScreen("THE FINAL SACRIFICE","Emily survives, but Sebastian Ravenscroft gives his life so that she can leave Blackwood Manor.","Play Again",goToTitle));
+}
+
+function refuseBoth() {
+  setBackground(null,true);
+  setChapter("Ending III");
+  panel(`
+    <div class="kicker">The final mistake</div>
+    <h2>NO ESCAPE</h2>
+    <p class="subtitle">Sebastian refuses both choices.</p>
+  `);
+  choices([{label:"Continue",action:()=>{
+    setBackground("library");
+    startDialogue([
+      {speaker:"Sebastian Ravenscroft",text:"I won't join you. And I won't sacrifice myself for your twisted game."},
+      {speaker:"Mysterious Voice",text:"Then you have made your final mistake."},
+      {speaker:"Narrator",text:"Emily reaches for Sebastian as the room falls into darkness."}
+    ],()=>endingScreen("NO ESCAPE","Neither Sebastian nor Emily survives. Blackwood Manor has claimed its final victims.","Play Again",goToTitle));
+  }}]);
+}
+
+function endingScreen(title, description, label, action) {
+  clearTimer();
+  hideDialogue();
+  showStatus("");
+  panel(`
+    <div id="end-mark">The Last Invitation</div>
+    <h2>${title}</h2>
+    <div class="rule"></div>
+    <p class="subtitle">${description}</p>
+  `);
+  choices([{label,action}]);
+}
+
+goToTitle();
 </script>
-
 </body>
 </html>
